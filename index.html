@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Dr. Navarrete-Segado</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Pedro J. Navarrete-Segado, PhD. Postdoctoral researcher at the University of Jaén. Additive manufacturing, biofabrication and battery recycling.">
+<meta name="theme-color" content="#006D38">
+<link rel="canonical" href="https://www.pedronavarretesegado.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dr. Navarrete-Segado">
+<meta property="og:description" content="Postdoctoral researcher at the University of Jaén. From bioceramics and biofabrication to battery recycling.">
+<meta property="og:url" content="https://www.pedronavarretesegado.com/">
+<meta property="og:image" content="https://www.pedronavarretesegado.com/img/profile.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Pedro Jesús Navarrete Segado","jobTitle":"Postdoctoral Research Associate","affiliation":{"@type":"CollegeOrUniversity","name":"University of Jaén"},"url":"https://www.pedronavarretesegado.com/","sameAs":["https://orcid.org/0000-0001-8855-8516","https://scholar.google.com/citations?user=fq_AJ10AAAAJ","https://www.researchgate.net/profile/Pedro-Navarrete-Segado","https://www.linkedin.com/in/pedrojnavarretesegado"]}</script>
+<style>
+/* Concept: a materials scientist's plate book. Journal-style layout (label column + content), layer-line texture borrowed from 3D printing, dark micrograph plates, UJA green only where it carries meaning. */
+:root {
+  --paper: #EEF1EE;
+  --surface: #FFFFFF;
+  --ink: #111816;
+  --muted: #57625C;
+  --line: #D1D9D3;
+  --line-strong: #AEBAB2;
+  --uja: #006D38;           /* Pantone 349 C */
+  --accent: var(--uja);
+  --soft: #DFEBE3;
+  --gold: #8F7200;          /* Pantone 117 C, darkened for text */
+  --plate: #0B100E;
+  --plate-ink: #E7EEE9;
+  --display: "Bricolage Grotesque", "DIN Next LT Pro", "Arial Narrow", system-ui, sans-serif;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --mono: "DM Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0E1411; --surface: #151D19; --ink: #E4EBE6; --muted: #9BAAA1; --line: #25302A; --line-strong: #3A4A41;
+    --accent: #45C284; --soft: #17261E; --gold: #E2BB2E; --plate: #070B09; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0E1411; --surface: #151D19; --ink: #E4EBE6; --muted: #9BAAA1; --line: #25302A; --line-strong: #3A4A41;
+  --accent: #45C284; --soft: #17261E; --gold: #E2BB2E; --plate: #070B09; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17.5px/1.62 var(--serif); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
+a { color: var(--accent); text-underline-offset: .22em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 600; margin: 0; text-wrap: balance; letter-spacing: -.012em; }
+p { margin: 0 0 1em; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.mono { font-family: var(--mono); font-size: .82em; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+.label { font-family: var(--mono); font-size: .74rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+
+/* ---------- Header ---------- */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+.site-head { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }
+.site-head .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 28px; }
+.brand { display: flex; align-items: center; gap: 11px; padding-block: 14px; color: var(--ink); text-decoration: none; font: 600 1.02rem/1 var(--display); letter-spacing: -.005em; }
+.mark { display: grid; gap: 2.5px; width: 20px; }
+.mark b { display: block; height: 3px; background: var(--uja); }
+.mark b:nth-child(2) { width: 76%; } .mark b:nth-child(3) { width: 52%; }
+:root[data-theme="dark"] .mark b { background: var(--accent); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mark b { background: var(--accent); } }
+.tabs { overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+.tabs::-webkit-scrollbar { display: none; }
+.tablist { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; min-width: max-content; }
+.tablist a { display: block; padding: 17px 13px 14px; font: 500 .95rem/1 var(--display); color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.tablist a:hover { color: var(--ink); }
+.tablist a[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ---------- Home hero ---------- */
+.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, transparent 0 6px, var(--line) 6px 7px);
+  -webkit-mask-image: linear-gradient(100deg, transparent 30%, rgba(0,0,0,.8) 100%); mask-image: linear-gradient(100deg, transparent 30%, rgba(0,0,0,.8) 100%); }
+.hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 56px; align-items: center; padding-block: 60px 52px; }
+.hero-text { min-width: 0; }
+.hero .label { margin: 0 0 18px; color: var(--accent); }
+.hero h1 { font-size: clamp(2.3rem, 6vw, 4rem); line-height: .98; font-weight: 700; letter-spacing: -.028em; margin-bottom: 22px; }
+.hero h1 span { display: block; }
+.nowrap { white-space: nowrap; }
+.lede { font-size: clamp(1.2rem, 2.3vw, 1.42rem); line-height: 1.45; max-width: 36em; margin-bottom: 18px; }
+.affil { font: 400 .95rem/1.5 var(--display); color: var(--muted); margin-bottom: 14px; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 28px; padding: 0; list-style: none; font: 500 .92rem var(--display); }
+.news { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; align-items: baseline; max-width: 40em; padding: 15px 18px; background: var(--surface); border: 1px solid var(--line-strong); }
+.stamp { font: 500 .72rem/1 var(--mono); text-transform: uppercase; letter-spacing: .14em; color: var(--gold); border: 1px solid currentColor; padding: 5px 8px 4px; white-space: nowrap; }
+.news p { margin: 0; font-size: .98rem; line-height: 1.45; }
+.news p + p { grid-column: 2; font: .84rem/1.4 var(--display); color: var(--muted); }
+.portrait { justify-self: end; width: 100%; max-width: 290px; margin: 0; }
+.portrait img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border: 1px solid var(--line-strong); box-shadow: 12px 12px 0 var(--soft); background: var(--soft); }
+.portrait figcaption { margin-top: 22px; font: .72rem/1.4 var(--mono); color: var(--muted); letter-spacing: .06em; text-transform: uppercase; padding: 0; }
+
+/* ---------- Journal layout ---------- */
+main { padding-bottom: 40px; }
+.panel { display: block; }
+.sec { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 12px 48px; padding-block: 44px; border-top: 1px solid var(--line); }
+.panel > .sec:first-child, .panel > .hero + .sec { border-top: 0; }
+.sec-head { min-width: 0; }
+.sec-head h2 { font-size: 1.55rem; line-height: 1.15; }
+.sec-head p { font: .88rem/1.5 var(--display); color: var(--muted); margin: 10px 0 0; max-width: 16em; }
+.sec-body { min-width: 0; }
+.page-title { padding-block: 52px 8px; }
+.page-title h1 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.02; }
+.page-title p { max-width: 42em; color: var(--muted); margin: 14px 0 0; font-size: 1.1rem; }
+
+/* ---------- Path ---------- */
+.path { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 24px; margin: 0; padding: 0; list-style: none; counter-reset: none; }
+.path li { position: relative; padding-top: 22px; border-top: 3px solid var(--line-strong); min-width: 0; }
+.path li::before { content: ""; position: absolute; top: -8px; left: 0; width: 13px; height: 13px; background: var(--paper); border: 3px solid var(--line-strong); border-radius: 50%; }
+.path li:last-child { border-top-color: var(--accent); }
+.path li:last-child::before { background: var(--accent); border-color: var(--accent); }
+.path .when { display: block; font: 400 .78rem var(--mono); color: var(--accent); margin-bottom: 8px; }
+.path h3 { font-size: 1.3rem; margin-bottom: 4px; }
+.path .where { font: .85rem/1.4 var(--display); color: var(--muted); margin-bottom: 10px; }
+.path p { font-size: .96rem; line-height: 1.5; margin: 0; }
+.thread { margin: 30px 0 0; padding-top: 18px; border-top: 1px dashed var(--line-strong); font-size: 1.08rem; font-style: italic; max-width: 40em; }
+
+/* ---------- Record ---------- */
+.record { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line-strong); background: var(--surface); }
+.record > div { padding: 22px 22px 20px; min-width: 0; }
+.record > div + div { border-left: 1px solid var(--line); }
+.record h3 { font-size: 1.12rem; margin-bottom: 14px; }
+.record dl { margin: 0; display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: 11px 12px; align-items: baseline; }
+.record dt { font: 500 1.22rem/1 var(--mono); color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.record dd { margin: 0; font: .9rem/1.4 var(--display); }
+.record .more { display: inline-block; margin-top: 16px; font: 500 .88rem var(--display); }
+
+/* ---------- Prose ---------- */
+.prose p { max-width: 38em; }
+.keywords { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+.keywords li { font: 500 .85rem var(--display); border: 1px solid var(--line-strong); padding: 4px 11px; }
+
+/* ---------- Ledger (rows) ---------- */
+.ledger { display: grid; margin: 0; padding: 0; list-style: none; }
+.ledger > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 8px 32px; padding-block: 20px; border-top: 1px solid var(--line); }
+.ledger > li:first-child { border-top: 0; padding-top: 0; }
+.ledger h4 { font-size: 1.12rem; line-height: 1.3; }
+.ledger .sub { font: .88rem/1.45 var(--display); color: var(--muted); margin: 3px 0 0; }
+.ledger .body { min-width: 0; }
+.ledger .body p { font-size: .96rem; line-height: 1.5; margin: 0 0 8px; }
+.ledger dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3px 18px; margin: 0; font: .9rem/1.45 var(--display); }
+.ledger dt { color: var(--muted); }
+.ledger dd { margin: 0; min-width: 0; }
+.tag { display: inline-block; font: 500 .68rem/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; padding: 5px 7px 4px; border: 1px solid var(--line-strong); color: var(--muted); margin: 8px 6px 0 0; white-space: nowrap; }
+.tag.on { color: var(--accent); border-color: var(--accent); }
+.tag.gold { color: var(--gold); border-color: currentColor; }
+
+/* ---------- Timeline ---------- */
+.timeline { margin: 0; padding: 0; list-style: none; }
+.timeline > li { display: grid; grid-template-columns: 138px minmax(0, 1fr) auto; gap: 4px 24px; padding-block: 18px; border-top: 1px solid var(--line); align-items: start; }
+.timeline > li:first-child { border-top: 0; padding-top: 0; }
+.timeline .when { font: 400 .8rem/1.6 var(--mono); color: var(--accent); }
+.timeline h4 { font-size: 1.06rem; line-height: 1.3; }
+.timeline .org { font: .9rem/1.45 var(--display); color: var(--muted); margin: 2px 0 0; }
+.timeline .desc { font-size: .96rem; line-height: 1.5; margin: 8px 0 0; max-width: 40em; }
+.timeline .logo { width: 52px; height: 52px; border: 1px solid var(--line); background: #fff; display: block; }
+.timeline .logo img { width: 100%; height: 100%; object-fit: contain; }
+
+/* ---------- Publications ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 4px; }
+.filters button { font: 500 .85rem var(--display); padding: 6px 13px; border: 1px solid var(--line-strong); background: transparent; color: var(--ink); cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.pubs { margin: 0; padding: 0; list-style: none; }
+.pubs > li { display: grid; grid-template-columns: minmax(0, 1fr); padding-block: 18px; border-top: 1px solid var(--line); }
+.pubs > li:first-child { border-top: 0; }
+.pub .t { font-weight: 600; line-height: 1.38; margin: 0 0 3px; font-size: 1.03rem; }
+.pub .a { font-size: .92rem; line-height: 1.45; color: var(--muted); margin: 0 0 8px; }
+.pub .a b { color: var(--ink); font-weight: 600; }
+.pub .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font: .88rem var(--display); }
+.pub .meta i { font-family: var(--serif); font-size: 1rem; }
+.pub .tags { margin-top: 2px; }
+.pub .tags .tag { margin-top: 6px; }
+.note { font: .88rem/1.5 var(--display); color: var(--muted); max-width: 44em; margin: 0 0 18px; }
+
+/* ---------- Plates ---------- */
+.plates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.plate { margin: 0; min-width: 0; }
+.plate .img { aspect-ratio: 4 / 3; background: var(--plate); border: 1px solid var(--plate); display: grid; place-items: center; overflow: hidden; position: relative; }
+.plate .img img { width: 100%; height: 100%; object-fit: cover; }
+.plate .img.fit img { object-fit: contain; }
+.plate figcaption { padding-top: 10px; font-size: .92rem; line-height: 1.45; }
+.plate figcaption b { font: 500 .72rem var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--accent); margin-right: 8px; }
+
+/* ---------- People ---------- */
+.people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.person { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 14px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); align-items: start; }
+.avatar { width: 60px; height: 60px; border-radius: 50%; overflow: hidden; background: var(--soft); position: relative; display: grid; place-items: center; font: 600 1.1rem var(--display); color: var(--accent); }
+.avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.person h4 { font-size: 1rem; }
+.person .sub { font: .82rem/1.4 var(--display); color: var(--muted); margin: 2px 0 6px; }
+.person p { font-size: .9rem; line-height: 1.45; margin: 0 0 6px; }
+.person .now { font: .82rem/1.4 var(--display); color: var(--muted); margin: 0; }
+.subhead { font: 500 .74rem var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: 30px 0 12px; }
+.subhead:first-child { margin-top: 0; }
+
+.mail { display: inline-block; font: 500 1.15rem var(--mono); user-select: all; word-break: break-all; }
+
+footer { border-top: 1px solid var(--line); }
+footer .wrap { padding-block: 22px 30px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; font: .85rem var(--display); color: var(--muted); }
+
+@media (max-width: 860px) {
+  .sec { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-block: 34px; }
+  .sec-head p { max-width: none; }
+  .record { grid-template-columns: minmax(0, 1fr); }
+  .record > div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .path { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .path li { border-top: 0; border-left: 3px solid var(--line-strong); padding: 0 0 26px 22px; }
+  .path li:last-child { border-left-color: var(--accent); padding-bottom: 0; }
+  .path li::before { top: 2px; left: -9px; }
+}
+@media (max-width: 720px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 34px; padding-block: 34px 40px; }
+  .portrait { justify-self: start; max-width: 220px; }
+  .news { grid-template-columns: minmax(0, 1fr); }
+  .news p + p { grid-column: 1; }
+  .ledger > li { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .timeline > li { grid-template-columns: minmax(0, 1fr) auto; }
+  .timeline .when { grid-column: 1 / -1; }
+  .plates, .people { grid-template-columns: minmax(0, 1fr); }
+  .site-head .wrap { gap: 0; }
+  .brand { padding-bottom: 4px; }
+  .tablist a { padding-top: 11px; }
+}
+@media (prefers-reduced-motion: no-preference) { .panel { animation: rise .28s ease-out; } @keyframes rise { from { opacity: .35; } to { opacity: 1; } } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ===== Institutional restyle: MIT / Stanford vocabulary — white page, black type, one strong accent (UJA green), square corners, rule-based grid, Source Sans/Serif ===== */
+:root{--paper:#FFFFFF;--surface:#F6F6F4;--ink:#1A1A1A;--muted:#53565A;--line:#DADAD6;--line-strong:#B6B6B1;--soft:#E6F0EA;
+ --display:"Source Sans 3","DIN Next LT Pro","Helvetica Neue",Arial,sans-serif;--serif:"Source Serif 4",Georgia,serif;--mono:"Source Sans 3","Helvetica Neue",Arial,sans-serif;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#0F1311;--surface:#171C19;--ink:#ECEFED;--muted:#A4AEA8;--line:#2A322D;--line-strong:#46514A;--soft:#17261E;}}
+:root[data-theme="dark"]{--paper:#0F1311;--surface:#171C19;--ink:#ECEFED;--muted:#A4AEA8;--line:#2A322D;--line-strong:#46514A;--soft:#17261E;}
+body{font:400 18px/1.6 var(--display);}
+h1,h2,h3,h4{letter-spacing:-.01em;font-weight:700}
+.mono{font-family:var(--display);font-size:.95em;letter-spacing:0}
+.label{font-family:var(--display);font-weight:700;font-size:.8rem;letter-spacing:.1em}
+.topbar{background:var(--uja);color:#fff}
+.topbar .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 20px;padding-block:9px;font:600 .8rem/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase}
+.site-head{border-bottom:0;box-shadow:0 1px 0 var(--line-strong)}
+.brand{font:800 1.18rem/1 var(--display);letter-spacing:-.01em;padding-block:16px}
+.mark b{height:4px}
+.tablist a{font:600 .9rem/1 var(--display);text-transform:uppercase;letter-spacing:.06em;padding:21px 14px 18px;border-bottom-width:4px}
+.hero::before{display:none}
+.hero{border-bottom:0;background:var(--paper)}
+.hero .wrap{grid-template-columns:minmax(0,1fr) 340px;gap:64px;padding-block:64px 56px;align-items:start}
+.hero .label{color:var(--accent);margin-bottom:16px}
+.hero h1{font:800 clamp(2.6rem,7vw,5rem)/.95;letter-spacing:-.035em;margin-bottom:26px}
+.lede{font:400 clamp(1.25rem,2.4vw,1.6rem)/1.4 var(--serif);max-width:32em;color:var(--ink)}
+.affil{font-size:1rem}
+.links{gap:6px 26px;font:700 .95rem var(--display);text-transform:uppercase;letter-spacing:.05em}
+.links a{text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px}
+.news{background:var(--surface);border:0;border-left:6px solid var(--accent);padding:18px 22px}
+.stamp{background:var(--accent);color:var(--paper);border:0;font:700 .72rem/1 var(--display);padding:6px 9px}
+.news p{font-family:var(--serif)}
+.news p + p{font-family:var(--display)}
+.portrait{max-width:340px}
+.portrait img{box-shadow:none;border:0;aspect-ratio:4/5;filter:none}
+.portrait figcaption{font:600 .78rem var(--display);letter-spacing:.08em;margin-top:12px;border-top:4px solid var(--accent);padding-top:10px}
+.sec{border-top:0;padding-block:56px 12px;grid-template-columns:minmax(0,1fr);gap:22px}
+.sec-head{display:block}
+.sec-head h2{font:800 clamp(1.7rem,3.4vw,2.3rem)/1.1;border-top:6px solid var(--accent);padding-top:14px;max-width:none}
+.sec-head p{max-width:40em;font-size:1rem}
+.page-title{padding-block:60px 4px}
+.page-title h1{font:800 clamp(2.4rem,6vw,4rem)/1;letter-spacing:-.03em;border-top:8px solid var(--accent);padding-top:22px}
+.page-title p{font-family:var(--serif);font-size:1.3rem;color:var(--ink)}
+.path li{border-top-width:4px}
+.path li::before{display:none}
+.path li:last-child{border-top-color:var(--accent)}
+.path .when{font:700 .8rem var(--display);letter-spacing:.08em;text-transform:uppercase}
+.path h3{font-size:1.45rem;font-weight:800}
+.thread{font-family:var(--serif);border-top:1px solid var(--line-strong);border-style:solid none none;font-size:1.2rem}
+.record{border:0;background:transparent;gap:0;border-top:4px solid var(--ink)}
+.record>div{padding:22px 26px 22px 0}
+.record>div+div{border-left:1px solid var(--line);padding-left:26px}
+.record h3{font:700 .82rem var(--display);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.record dl{grid-template-columns:5.2rem minmax(0,1fr)}
+.record dt{font:800 2rem/1 var(--display);letter-spacing:-.02em}
+.record dd{font-size:.95rem}
+.record .more{font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:.82rem}
+.prose p{font-family:var(--serif);font-size:1.15rem;line-height:1.65;max-width:36em}
+.keywords li{border:0;background:var(--soft);color:var(--accent);font-weight:700;padding:6px 12px;border-radius:0}
+.ledger>li{border-top:1px solid var(--line-strong)}
+.ledger h4{font-size:1.2rem;font-weight:700}
+.ledger .body p{font-size:1rem}
+.tag{border-radius:0;font:700 .68rem/1 var(--display);letter-spacing:.09em;padding:6px 8px}
+.tag.on{background:var(--soft);border-color:transparent}
+.tag.gold{border-color:currentColor}
+.timeline>li{border-top:1px solid var(--line-strong)}
+.timeline .when{font:700 .86rem var(--display);letter-spacing:.02em}
+.timeline h4{font-size:1.15rem}
+.timeline .logo{border-radius:0}
+.pubs>li{border-top:1px solid var(--line-strong)}
+.pub .t{font:700 1.12rem/1.35 var(--display)}
+.pub .a{font-size:.97rem}
+.pub .meta i{font-family:var(--serif)}
+.filters button{border-radius:0;font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:.78rem;padding:8px 13px}
+.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.plate .img{border:0}
+.plate figcaption b{font:700 .74rem var(--display)}
+.person{border:0;border-top:4px solid var(--line-strong);background:var(--surface);padding:18px 20px}
+.avatar{border-radius:0;background:var(--soft)}
+.subhead{font:700 .8rem var(--display);letter-spacing:.1em}
+.mail{font:700 1.4rem var(--display)}
+footer{background:#1A1A1A;color:#fff;border:0;margin-top:48px}
+footer .wrap{color:#d9d9d6;padding-block:28px}
+@media (max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:30px;padding-block:36px}.portrait{max-width:260px;justify-self:start}.portrait img{aspect-ratio:1/1}
+ .record>div,.record>div+div{padding:20px 0;border-left:0}.record>div+div{border-top:1px solid var(--line)}
+ .path li{border-top:0;border-left:4px solid var(--line-strong);padding-left:20px}.path li:last-child{border-left-color:var(--accent)}}
+body{margin:0}
+</style>
+</head>
+<body>
+
+
+<div class="topbar"><div class="wrap"><span>Universidad de Jaén</span><span>Hybrid Materials and Surfaces · FQM273</span></div></div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#home" data-tab="home"><span class="mark" aria-hidden="true"><b></b><b></b><b></b></span>Pedro J. Navarrete-Segado</a>
+    <nav class="tabs" aria-label="Sections">
+      <ul class="tablist">
+        <li><a href="#home" id="t-home" aria-controls="home">Home</a></li>
+        <li><a href="#cv" id="t-cv" aria-controls="cv">CV</a></li>
+        <li><a href="#publications" id="t-publications" aria-controls="publications">Publications</a></li>
+        <li><a href="#projects" id="t-projects" aria-controls="projects">Projects</a></li>
+        <li><a href="#teaching" id="t-teaching" aria-controls="teaching">Teaching &amp; Students</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ======================= HOME ======================= -->
+<div class="panel" id="home" aria-labelledby="t-home">
+
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <p class="label">Postdoctoral researcher · University of Jaén</p>
+        <h1><span>Pedro J.</span><span class="nowrap">Navarrete-Segado</span></h1>
+        <p class="lede">I am a postdoctoral chemist working on additive manufacturing and on the sustainable recycling of lithium-ion batteries, with a background in bioceramics and biofabrication.</p>
+        <p class="affil">PhD in Chemical &amp; Environmental Engineering · Dept. of Inorganic and Organic Chemistry · Hybrid Materials and Surfaces group (FQM273)</p>
+        <ul class="links">
+          <li><a href="https://orcid.org/0000-0001-8855-8516" target="_blank" rel="noopener">ORCID</a></li>
+          <li><a href="https://scholar.google.com/citations?user=fq_AJ10AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+          <li><a href="https://www.researchgate.net/profile/Pedro-Navarrete-Segado" target="_blank" rel="noopener">ResearchGate</a></li>
+          <li><a href="https://www.linkedin.com/in/pedrojnavarretesegado" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://x.com/Pedro_JNS" target="_blank" rel="noopener">X</a></li>
+        </ul>
+        <div class="news">
+          <span class="stamp">Accepted</span>
+          <p><i>High-Throughput 3D Spheroid Production using Photocurable Polyurethane Microwell Arrays via LCD-based 3D Printing</i></p>
+          <p>Biofabrication, 2026 · co-corresponding author · <a href="https://doi.org/10.26434/chemrxiv.10001840/v1" target="_blank" rel="noopener">preprint</a></p>
+        </div>
+      </div>
+      <figure class="portrait">
+        <img src="img/profile.jpg" alt="Portrait of Pedro J. Navarrete-Segado" width="400" height="400">
+        <figcaption>Jaén, Spain</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section class="wrap sec" aria-labelledby="path-h">
+    <div class="sec-head"><h2 id="path-h">A path through materials</h2><p>Four materials, four places, one toolbox.</p></div>
+    <div class="sec-body">
+      <ol class="path">
+        <li><span class="when">2016 – 2018</span><h3>Carbon &amp; polymers</h3><p class="where">Andaltec · ICB-CSIC · Hitachi, Japan</p><p>Nanocomposites, carbon nanotube inks and graphene, first in a technology centre and then in an industrial research lab in Japan.</p></li>
+        <li><span class="when">2018 – 2021</span><h3>Ceramics</h3><p class="where">Toulouse INP, France</p><p>Hydroxyapatite powders and suspensions for laser sintering and stereolithography, within the MSCA network DOC-3D-PRINTING.</p></li>
+        <li><span class="when">2021 – 2024</span><h3>Cells</h3><p class="where">IMDEA Materials, Madrid</p><p>Photocurable polyurethane resins, printed scaffolds and microwell arrays for cardiac tissue and 3D spheroid culture.</p></li>
+        <li><span class="when">2025 – now</span><h3>Batteries</h3><p class="where">University of Jaén</p><p>Back to carbon: regenerating graphite from spent Li-ion batteries with organic acids and microwaves, in the Horizon Europe project BeyondBattRec.</p></li>
+      </ol>
+      <p class="thread">What stayed constant were the powders, the resins, the printers and the microwaves. What changed each time was the material they were applied to.</p>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="record-h">
+    <div class="sec-head"><h2 id="record-h">The record in brief</h2><p>Each figure is documented in the CV and the pages that follow.</p></div>
+    <div class="sec-body">
+      <div class="record">
+        <div>
+          <h3>Research</h3>
+          <dl>
+            <dt>10</dt><dd>JCR-indexed articles, 9 of them in Q1</dd>
+            <dt>6</dt><dd>as first or co-first author</dd>
+            <dt>h <span data-m="h">9</span></dt><dd><span data-m="citations">455</span> citations and i10-index <span data-m="i10">9</span> on Google Scholar <span class="mono" style="color:var(--muted)">(updated <span data-m="updated">2026-11-28</span>)</span></dd>
+            <dt>2</dt><dd>as corresponding author: Biofabrication (accepted) and EDULEARN26</dd>
+          </dl>
+          <a class="more" href="#publications" data-tab="publications">All publications →</a>
+        </div>
+        <div>
+          <h3>Mobility</h3>
+          <dl>
+            <dt>3</dt><dd>countries: Spain, France and Japan</dd>
+            <dt>12 mo</dt><dd>in Japan with Vulcanus in Japan, 8 of them at Hitachi</dd>
+            <dt>37 mo</dt><dd>at IMDEA Materials, 24 as Juan de la Cierva fellow</dd>
+            <dt>MSCA</dt><dd>early-stage researcher in a €3.5M Horizon 2020 network</dd>
+          </dl>
+          <a class="more" href="#cv" data-tab="cv">Career and education →</a>
+        </div>
+        <div>
+          <h3>Leadership &amp; transfer</h3>
+          <dl>
+            <dt>PI</dt><dd>of my own Juan de la Cierva project</dd>
+            <dt>Co-PI</dt><dd>of Thermo3D, €356.7k</dd>
+            <dt>2</dt><dd>patents: one granted, one pending</dd>
+            <dt>Editor</dt><dd>Guest Editor of <i>Biomimetics</i>; COST external expert</dd>
+          </dl>
+          <a class="more" href="#projects" data-tab="projects">Projects and grants →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="about-h">
+    <div class="sec-head"><h2 id="about-h">About</h2></div>
+    <div class="sec-body prose">
+      <p>I trained as a chemist in Jaén and Zaragoza, did my PhD in Toulouse, and worked in Japan and Madrid before coming back to the University of Jaén in 2025. I am a postdoctoral researcher in the Hybrid Materials and Surfaces group. In BeyondBattRec, a Horizon Europe project on recycling lithium-ion batteries, I work on black-mass characterisation, graphite regeneration and eutectic-solvent leaching, and my first-author review on graphite anode regeneration frames that line.</p>
+      <p>My next step is to carry what I learned printing cell-culture platforms into the recovery of critical metals from battery waste: architected, 3D-printed materials designed together with the process that regenerates them. The LCD printing platform behind our microwell arrays, now accepted in Biofabrication, is where that work starts.</p>
+      <p>I also teach Environmental Chemistry at Jaén, coordinate the CLARO teaching-innovation project, and mentor students, from undergraduate theses to research stays.</p>
+      <ul class="keywords">
+        <li>Additive manufacturing</li><li>Battery recycling</li><li>Critical raw materials</li><li>Biofabrication</li><li>Bioceramics</li><li>Functional materials</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="now-h">
+    <div class="sec-head"><h2 id="now-h">Working on now</h2></div>
+    <div class="sec-body">
+      <ul class="ledger">
+        <li><div><h4>BeyondBattRec</h4><p class="sub">Horizon Europe · 13 partners, 7 countries</p></div><div class="body"><p>Graphite regeneration, black-mass characterisation and eutectic-solvent leaching. I work in WP1, WP4 and WP6 since May 2025.</p></div></li>
+        <li><div><h4>Thermo3D</h4><p class="sub">INNOVANDALUCÍA</p></div><div class="body"><p>Phase-change polymer composites for 3D printing, for passive thermal management of batteries. I am co-principal investigator.</p></div></li>
+        <li><div><h4>CLARO</h4><p class="sub">Teaching innovation · NEOLAiA NEOTeAch</p></div><div class="body"><p>Teaching innovation in circular chemistry, built around used cooking oil. I coordinate it.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="plates-h">
+    <div class="sec-head"><h2 id="plates-h">From the microscope</h2><p>Images from my own work.</p></div>
+    <div class="sec-body">
+      <div class="plates">
+        <figure class="plate"><div class="img fit"><img src="img/gallery-microct.jpg" alt="Micro-CT reconstructions of printed hydroxyapatite scaffolds at three orientations" loading="lazy"></div><figcaption><b>Fig. 1</b>X-ray micro-computed tomography of hydroxyapatite scaffolds printed at different orientations (0°, 45°, 90°) after debinding and sintering.</figcaption></figure>
+        <figure class="plate"><div class="img"><img src="img/gallery-ha-powder.jpg" alt="Scanning electron micrograph of spray-dried hydroxyapatite microspheres" loading="lazy"></div><figcaption><b>Fig. 2</b>Scanning electron micrographs of hydroxyapatite powder produced by spray-drying.</figcaption></figure>
+        <figure class="plate"><div class="img"><img src="img/gallery-confocal.jpg" alt="Confocal projection of an A549 spheroid" loading="lazy"></div><figcaption><b>Fig. 3</b>Confocal maximum-intensity projections of A549 spheroids stained with RedDot 2 and phalloidin, cultured on a 3D-printed substrate.</figcaption></figure>
+        <figure class="plate"><div class="img"><img src="img/gallery-spheroids-sem.jpg" alt="Scanning electron micrograph of spheroids in printed microwells" loading="lazy"></div><figcaption><b>Fig. 4</b>Scanning electron micrographs of A549 spheroids cultured for 7 days in 3D-printed microwells.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="contact-h">
+    <div class="sec-head"><h2 id="contact-h">Contact</h2></div>
+    <div class="sec-body">
+      <p><a class="mail" href="mailto:pnsegado@ujaen.es">pnsegado@ujaen.es</a></p>
+      <p>Universidad de Jaén, Campus Las Lagunillas, building B3, office B3-463. 23071 Jaén, Spain.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= CV ======================= -->
+<div class="panel" id="cv" aria-labelledby="t-cv" hidden>
+  <div class="wrap page-title">
+    <h1>Curriculum vitae</h1>
+    <p>Positions in Spain, France and Japan, from carbon nanomaterials to bioceramics, biofabrication and battery recycling.</p>
+  </div>
+
+  <section class="wrap sec" aria-labelledby="emp-h">
+    <div class="sec-head"><h2 id="emp-h">Positions</h2></div>
+    <div class="sec-body">
+      <ol class="timeline">
+        <li><span class="when">May 2025 – now</span><div><h4>Postdoctoral Research Associate</h4><p class="org">University of Jaén · Inorganic and Organic Chemistry, HMS group · Spain</p><p class="desc">BeyondBattRec (Horizon Europe): black-mass characterisation, graphite regeneration and eutectic-solvent leaching in WP1, WP4 and WP6. Co-principal investigator of Thermo3D.</p></div><span class="logo"><img src="img/logo-uja.png" alt="" onerror="this.parentNode.remove()"></span></li>
+        <li><span class="when">Jan 2023 – Dec 2024</span><div><h4>Juan de la Cierva-Formación Fellow</h4><p class="org">IMDEA Materials Institute, Madrid · Spain</p><p class="desc">Principal investigator of my own project 3DCULTECH on 3D in vitro models. Polyurethane resins for additive manufacturing, grant writing and outreach; co-organiser of the Workshop on Additive Biofabrication 2024.</p></div><span class="logo"><img src="img/logo-imdea.png" alt="" onerror="this.parentNode.remove()"></span></li>
+        <li><span class="when">Dec 2021 – Dec 2022</span><div><h4>Postdoctoral Research Associate</h4><p class="org">IMDEA Materials Institute, Madrid · Spain</p><p class="desc">Biomaterials and Regenerative Medicine group, within CARDIOBOOST-CM. Supervision of one master's thesis and seven undergraduate and research-stay students over 2022–2024.</p></div></li>
+        <li><span class="when">Oct 2018 – Oct 2021</span><div><h4>Early-Stage Researcher (MSCA-ITN) and PhD candidate</h4><p class="org">Toulouse INP · France</p><p class="desc">DOC-3D-PRINTING network. Calcium phosphate ceramics for additive manufacturing and bone regeneration. Four first-author articles.</p></div><span class="logo"><img src="img/logo-inpt.png" alt="" onerror="this.parentNode.remove()"></span></li>
+        <li><span class="when">Nov – Dec 2020</span><div><h4>Secondment, visiting researcher</h4><p class="org">LMCPA (CERAMATHS), Université Polytechnique Hauts-de-France, Maubeuge · France</p><p class="desc">Photocurable ceramic suspensions for DLP printing and bioceramics for bone regeneration.</p></div><span class="logo"><img src="img/logo-uphf.png" alt="" onerror="this.parentNode.remove()"></span></li>
+        <li><span class="when">Sep 2017 – Aug 2018</span><div><h4>Vulcanus in Japan fellow</h4><p class="org">Hitachi Ltd., Central Research Laboratory, Saitama · Japan</p><p class="desc">Language course in Tokyo, then an 8-month research traineeship on how structural changes affect the electronic properties of graphene.</p></div><span class="logo"><img src="img/logo-hitachi.png" alt="" onerror="this.parentNode.remove()"></span></li>
+        <li><span class="when">Jul – Aug 2017</span><div><h4>Master's research internship</h4><p class="org">Institute of Carbochemistry (ICB-CSIC) · Spain</p><p class="desc">Carbon nanotube inks: formulation, coatings and electrical properties.</p></div><span class="logo"><img src="img/logo-icb.png" alt="" onerror="this.parentNode.remove()"></span></li>
+        <li><span class="when">Jan – Sep 2016</span><div><h4>ICARO intern and Research Assistant</h4><p class="org">Fundación Andaltec I+D+i · Spain</p><p class="desc">Nanocomposites, coatings and plastics processing, within the AUTORREPARA project. Co-inventor of a patent.</p></div><span class="logo"><img src="img/logo-andaltec.png" alt="" onerror="this.parentNode.remove()"></span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="edu-h">
+    <div class="sec-head"><h2 id="edu-h">Education</h2></div>
+    <div class="sec-body">
+      <ol class="timeline">
+        <li><span class="when">2024</span><div><h4>Master's in Permanent Training in Competencies for University Teaching</h4><p class="org">University of Castilla-La Mancha · Spain</p></div><span class="logo"><img src="img/logo-uclm.png" alt="" onerror="this.parentNode.remove()"></span></li>
+        <li><span class="when">2021</span><div><h4>PhD, Chemical and Environmental Engineering</h4><p class="org">Toulouse INP · France · viva on 1 October 2021; Spanish equivalence recognised (UC3M, 2024)</p></div><span class="logo"><img src="img/logo-inpt.png" alt="" onerror="this.parentNode.remove()"></span></li>
+        <li><span class="when">2021</span><div><h4>PRINCE2® Project Management</h4><p class="org">PeopleCert · International</p></div></li>
+        <li><span class="when">2017</span><div><h4>Master's in Nanostructured Materials for Nanotechnology Applications</h4><p class="org">University of Zaragoza · Spain · SAMCA scholarship</p></div><span class="logo"><img src="img/logo-unizar.png" alt="" onerror="this.parentNode.remove()"></span></li>
+        <li><span class="when">2016</span><div><h4>Bachelor's in Chemistry</h4><p class="org">University of Jaén · Spain</p></div><span class="logo"><img src="img/logo-uja-crest.png" alt="" onerror="this.parentNode.remove()"></span></li>
+      </ol>
+      <p class="note" style="margin-top:18px">Languages: Spanish (native), English C1 (Cambridge Advanced, 2023), Japanese JLPT N4 (2022).</p>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="aw-h">
+    <div class="sec-head"><h2 id="aw-h">Fellowships &amp; awards</h2></div>
+    <div class="sec-body">
+      <ul class="ledger">
+        <li><div><h4>Juan de la Cierva-Formación</h4><p class="sub">Spanish State Research Agency · 2023–2024</p></div><div class="body"><p>Competitive postdoctoral contract (FJC2021-047698-I, €64.8k), hosted at IMDEA Materials. Final report assessed as favourable by the Agency in 2026.</p></div></li>
+        <li><div><h4>MSCA-ITN early-stage researcher</h4><p class="sub">Horizon 2020 · 2018–2021</p></div><div class="body"><p>Doctoral contract in the DOC-3D-PRINTING network (GA 764935).</p></div></li>
+        <li><div><h4>Vulcanus in Japan</h4><p class="sub">EU–Japan Centre · 2017–2018</p></div><div class="body"><p>Fellowship for a year in Japan, including the Hitachi traineeship.</p></div></li>
+        <li><div><h4>Falling Walls Lab Madrid</h4><p class="sub">2023</p></div><div class="body"><p>Audience Choice Award for the talk "Breaking the Wall of Cardiac Regeneration".</p></div></li>
+        <li><div><h4>Doctoral thesis prizes</h4><p class="sub">2022</p></div><div class="body"><p>Proposed for the Léopold Escande prize (Toulouse INP) and shortlisted among the top five for the SFGP thesis prize.</p></div></li>
+        <li><div><h4>SAMCA scholarship</h4><p class="sub">University of Zaragoza · 2016–2017</p></div><div class="body"><p>Scholarship for the master's degree in nanostructured materials.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="svc-h">
+    <div class="sec-head"><h2 id="svc-h">Service &amp; community</h2></div>
+    <div class="sec-body">
+      <ul class="ledger">
+        <li><div><h4>Editorial and review</h4></div><div class="body"><p>Guest Editor of the special issue "Biomimetic Materials for Bone Tissue Engineering", <i>Biomimetics</i> (MDPI), since 2025. Reviewer for <i>Biofabrication</i> and IOP Trusted Reviewer.</p></div></li>
+        <li><div><h4>Evaluation</h4></div><div class="body"><p>Independent External Expert for the COST Association, Open Call OC-2025-1.</p></div></li>
+        <li><div><h4>Organisation</h4></div><div class="body"><p>Organising committee of the first Workshop on Additive Biofabrication (WAB 2024, IMDEA Materials). Co-organiser of the DOC-3D-PRINTING School 2020, the yCAM 2020 forum and the Hybrid ECerS School on Additive Manufacturing 2021. Member of the HRS4R working group at the University of Jaén (2025).</p></div></li>
+        <li><div><h4>Societies</h4></div><div class="body"><p>Real Sociedad Española de Química (since 2024; Electrochemistry, Young Researchers and Polymers groups). Sociedad Española de Cerámica y Vidrio (since 2023).</p></div></li>
+        <li><div><h4>Outreach</h4></div><div class="body"><p>European Researchers' Night (2025, 2026), Escuela de la Ciencia (UJA, FECYT, 2026), Madrid es Ciencia (2023, 2024), Falling Walls Lab (2023). Contributions to The Conversation, podcasts and television.</p></div></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= PUBLICATIONS ======================= -->
+<div class="panel" id="publications" aria-labelledby="t-publications" hidden>
+  <div class="wrap page-title">
+    <h1>Publications</h1>
+    <p>Ten articles in JCR-indexed journals, nine of them in Q1, and one more accepted. Also on <a href="https://scholar.google.com/citations?user=fq_AJ10AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> and <a href="https://orcid.org/0000-0001-8855-8516" target="_blank" rel="noopener">ORCID</a>.</p>
+  </div>
+
+  <section class="wrap sec" aria-labelledby="art-h">
+    <div class="sec-head"><h2 id="art-h">Journal articles</h2><p>Impact factors from JCR (latest edition available for each article). Citations from Web of Science, 21 October 2026.</p></div>
+    <div class="sec-body">
+      <div class="filters" role="group" aria-label="Filter articles by topic">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="energy" aria-pressed="false">Batteries &amp; energy</button>
+        <button type="button" data-f="bio" aria-pressed="false">Biomaterials &amp; biofabrication</button>
+        <button type="button" data-f="am" aria-pressed="false">Ceramics &amp; additive manufacturing</button>
+      </div>
+      <ol class="pubs">
+        <li data-t="bio"><div class="pub"><p class="t">High-Throughput 3D Spheroid Production using Photocurable Polyurethane Microwell Arrays via LCD-based 3D Printing</p><p class="a"><b>P. Navarrete-Segado</b>, J. Llorca, J.P. Fernández-Blázquez et al., J. Patterson</p><div class="meta"><i>Biofabrication</i><span>2026</span><a class="mono" href="https://doi.org/10.26434/chemrxiv.10001840/v1" target="_blank" rel="noopener">Preprint</a></div><div class="tags"><span class="tag gold">Accepted</span><span class="tag on">1st of 10 authors</span><span class="tag">Co-corresponding</span><span class="tag">Q1</span></div></div></li>
+        <li data-t="bio"><div class="pub"><p class="t">Marine-Derived Injectable Hydroxybutyl Chitosan with Tunable Thermoresponsive Properties and Potential Anti-aging Applications</p><p class="a">S. Du, <b>P. Navarrete-Segado</b>, V. Sevostianova, J. Patterson</p><div class="meta"><i>ACS Applied Bio Materials</i><span>9, 10232–10249</span><span>2026</span><a class="mono" href="https://doi.org/10.1021/acsabm.6c01206" target="_blank" rel="noopener">DOI</a></div><div class="tags"><span class="tag">JIF 5.6</span><span class="tag">Q2</span></div></div></li>
+        <li data-t="bio"><div class="pub"><p class="t">A sustainable, tunable hydrogel membrane platform based on chitosan from marine waste for skin tissue engineering</p><p class="a">S. Du, M. Rey Marfil, <b>P. Navarrete-Segado</b>, J. Patterson</p><div class="meta"><i>International Journal of Biological Macromolecules</i><span>371, 153033</span><span>2026</span><a class="mono" href="https://doi.org/10.1016/j.ijbiomac.2026.153033" target="_blank" rel="noopener">DOI</a></div><div class="tags"><span class="tag">JIF 8.7</span><span class="tag">Q1 · 6/96</span></div></div></li>
+        <li data-t="energy"><div class="pub"><p class="t">Aminotriazole-based solid polymer electrolytes for next-gen multivalent batteries: An integrated performance analysis and environmental life cycle perspective</p><p class="a">M.A. González-Lara, Á. Galán-Martín, D. Brandell, <b>P. Navarrete-Segado</b>, M. Melguizo, A. Peñas-Sanjuán</p><div class="meta"><i>Chemical Engineering Journal Advances</i><span>26, 101195</span><span>2026</span><a class="mono" href="https://doi.org/10.1016/j.ceja.2026.101195" target="_blank" rel="noopener">DOI</a></div><div class="tags"><span class="tag">JIF 6.9</span><span class="tag">Q1 · 37/183</span></div></div></li>
+        <li data-t="energy"><div class="pub"><p class="t">Sustainable strategies for graphite anode regeneration: Strategic importance, degradation mechanisms, and comprehensive regeneration strategies</p><p class="a"><b>P. Navarrete-Segado</b>, M. Melguizo, R. Lan, A. Ali, A. Peñas-Sanjuán</p><div class="meta"><i>Energy Storage Materials</i><span>84, 104758</span><span>2026</span><a class="mono" href="https://doi.org/10.1016/j.ensm.2025.104758" target="_blank" rel="noopener">DOI</a></div><div class="tags"><span class="tag on">First author</span><span class="tag">JIF 19.3</span><span class="tag">Q1 · 12/191</span><span class="tag">Cited 9</span></div></div></li>
+        <li data-t="am"><div class="pub"><p class="t">Understanding the consolidation mechanism of selective laser sintering/powder bed selective laser process of ceramics: Hydroxyapatite case</p><p class="a">A. Ur Rehman, <b>P. Navarrete-Segado</b>, M.U. Salamci, C. Frances, M. Tourbin, D. Grossin</p><div class="meta"><i>Rapid Prototyping Journal</i><span>30(4), 677–695</span><span>2024</span><a class="mono" href="https://doi.org/10.1108/RPJ-04-2023-0128" target="_blank" rel="noopener">DOI</a></div><div class="tags"><span class="tag on">Co-first author</span><span class="tag">JIF 3.6</span><span class="tag">Q1 · 40/182</span><span class="tag">Cited 5</span></div></div></li>
+        <li data-t="am"><div class="pub"><p class="t">Powder bed selective laser process (sintering/melting) applied to tailored calcium phosphate-based powders</p><p class="a"><b>P. Navarrete-Segado</b>, C. Frances, M. Tourbin, C. Tenailleau, B. Duployer, D. Grossin</p><div class="meta"><i>Additive Manufacturing</i><span>50, 102542</span><span>2022</span><a class="mono" href="https://doi.org/10.1016/j.addma.2021.102542" target="_blank" rel="noopener">DOI</a></div><div class="tags"><span class="tag on">First author</span><span class="tag">JIF 11.0</span><span class="tag">Q1 · 5/50</span><span class="tag">Cited 36</span></div></div></li>
+        <li data-t="am"><div class="pub"><p class="t">Tailoring hydroxyapatite suspensions by stirred bead milling</p><p class="a"><b>P. Navarrete-Segado</b>, M. Tourbin, D. Grossin, C. Frances</p><div class="meta"><i>Ceramics International</i><span>48(17), 24953–24964</span><span>2022</span><a class="mono" href="https://doi.org/10.1016/j.ceramint.2022.05.149" target="_blank" rel="noopener">DOI</a></div><div class="tags"><span class="tag on">First author</span><span class="tag">JIF 5.2</span><span class="tag">Q1 · 3/29</span><span class="tag">Cited 7</span></div></div></li>
+        <li data-t="am"><div class="pub"><p class="t">Tailoring hydroxyapatite microspheres by spray-drying for powder bed fusion feedstock</p><p class="a"><b>P. Navarrete-Segado</b>, C. Frances, D. Grossin, M. Tourbin</p><div class="meta"><i>Powder Technology</i><span>398, 117116</span><span>2022</span><a class="mono" href="https://doi.org/10.1016/j.powtec.2022.117116" target="_blank" rel="noopener">DOI</a></div><div class="tags"><span class="tag on">First author</span><span class="tag">JIF 5.2</span><span class="tag">Q1 · 31/142</span><span class="tag">Cited 21</span></div></div></li>
+        <li data-t="am"><div class="pub"><p class="t">Masked stereolithography of hydroxyapatite bioceramic scaffolds: From powder tailoring to evaluation of 3D printed parts properties</p><p class="a"><b>P. Navarrete-Segado</b>, M. Tourbin, C. Frances, D. Grossin</p><div class="meta"><i>Open Ceramics</i><span>9, 100235</span><span>2022</span><a class="mono" href="https://doi.org/10.1016/j.oceram.2022.100235" target="_blank" rel="noopener">DOI</a></div><div class="tags"><span class="tag on">First author</span><span class="tag">JIF 2.9</span><span class="tag">Q1 · 6/31</span><span class="tag">Cited 31</span></div></div></li>
+        <li data-t="am"><div class="pub"><p class="t">A review of additive manufacturing of ceramics by powder bed selective laser processing: Calcium phosphate, silicon carbide, zirconia, alumina, and their composites</p><p class="a">D. Grossin, A. Montón, <b>P. Navarrete-Segado</b>, E. Özmen et al., G. Bertrand</p><div class="meta"><i>Open Ceramics</i><span>5, 100073</span><span>2021</span><a class="mono" href="https://doi.org/10.1016/j.oceram.2021.100073" target="_blank" rel="noopener">DOI</a></div><div class="tags"><span class="tag">Third of 11 authors</span><span class="tag">JIF 2.9</span><span class="tag">Q1 · 6/31</span><span class="tag">Cited 147</span></div></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="pat-h">
+    <div class="sec-head"><h2 id="pat-h">Patents</h2></div>
+    <div class="sec-body">
+      <ul class="ledger">
+        <li><div><h4>Purification of anode graphite by microwave-assisted selective leaching</h4><span class="tag gold">Pending</span></div><div class="body"><dl><dt>Application</dt><dd class="mono">P202630685, filed 13 May 2026</dd><dt>Holder</dt><dd>University of Jaén</dd><dt>Project</dt><dd>BeyondBattRec</dd><dt>Effect</dt><dd>Less chemical use and shorter processing time. Industrial partnering in progress.</dd></dl></div></li>
+        <li><div><h4>Method for encapsulating active compounds using microwaves</h4><span class="tag on">Granted</span></div><div class="body"><dl><dt>Patent</dt><dd class="mono">ES2705742B2, filed 25 Sep 2017, granted 2019</dd><dt>Holders</dt><dd>Fundación Andaltec (80%), University of Jaén (20%)</dd><dt>Role</dt><dd>Co-inventor, 13 inventors</dd><dt>Effect</dt><dd>Reaction time cut from 4 hours to 10 minutes.</dd></dl></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="conf-h">
+    <div class="sec-head"><h2 id="conf-h">Selected conferences</h2><p>More than 15 contributions in total, mostly international.</p></div>
+    <div class="sec-body">
+      <ul class="ledger">
+        <li><div><h4>EDULEARN26</h4><p class="sub">Palma, 2026</p></div><div class="body"><p>Corresponding author of the proceedings paper on the CLARO project, presented virtually. <a href="https://doi.org/10.21125/edulearn.2026.1328" target="_blank" rel="noopener">DOI</a></p></div></li>
+        <li><div><h4>Workshop on Additive Biofabrication</h4><p class="sub">IMDEA Materials, Madrid, 2024</p></div><div class="body"><p>Two contributions on 3D-printed polyurethane platforms for myocardial tissue and for high-throughput spheroid production, and part of the organising committee.</p></div></li>
+        <li><div><h4>Falling Walls Lab Madrid</h4><p class="sub">2023</p></div><div class="body"><p>"Breaking the Wall of Cardiac Regeneration". Audience Choice Award.</p></div></li>
+        <li><div><h4>European Symposium on Comminution and Classification</h4><p class="sub">Toulouse INP, 2022</p></div><div class="body"><p>Invited lecture, fully funded.</p></div></li>
+        <li><div><h4>Congress of the French Society for Process Engineering (SFGP)</h4><p class="sub">2022</p></div><div class="body"><p>Oral presentation. Top-five nomination for the best thesis.</p></div></li>
+        <li><div><h4>EUROMAT 2021 and ICC8 Busan</h4><p class="sub">2021</p></div><div class="body"><p>Oral presentations at the European Congress on Advanced Materials and Processes and at the 8th International Congress on Ceramics, Korea.</p></div></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= PROJECTS ======================= -->
+<div class="panel" id="projects" aria-labelledby="t-projects" hidden>
+  <div class="wrap page-title">
+    <h1>Projects</h1>
+    <p>Competitive projects at regional, national and European level, with my role in each.</p>
+  </div>
+
+  <section class="wrap sec" aria-labelledby="pnow-h">
+    <div class="sec-head"><h2 id="pnow-h">Current</h2></div>
+    <div class="sec-body">
+      <ul class="ledger">
+        <li><div><h4>BeyondBattRec</h4><p class="sub">Horizon Europe, Cluster 5 RIA</p><span class="tag on">Team member</span></div><div class="body"><dl><dt>Reference</dt><dd class="mono">GA 101193032 · HORIZON-CL5-2024-D2-01-01</dd><dt>Budget</dt><dd class="mono">€7.5M · 2024–2028</dd><dt>Consortium</dt><dd>13 partners in 7 EU countries</dd><dt>PI at Jaén</dt><dd>A. Peñas-Sanjuán</dd><dt>My role</dt><dd>Postdoctoral researcher since 15 May 2025. WP1, WP4 and WP6: black-mass characterisation, graphite regeneration, eutectic-solvent leaching, deliverables and reports. Co-supervision of project-linked bachelor's theses.</dd></dl></div></li>
+        <li><div><h4>Thermo3D</h4><p class="sub">INNOVANDALUCÍA Programme</p><span class="tag gold">Co-PI</span></div><div class="body"><dl><dt>Reference</dt><dd class="mono">P-2024-0013</dd><dt>Budget</dt><dd class="mono">€356.7k · 24 months from 2025</dd><dt>Consortium</dt><dd>Clúster del Plástico de Andalucía (coordinator), Andaltec, Smart Materials 3D, University of Jaén</dd><dt>Topic</dt><dd>Phase-change polymer composites for FDM printing, for passive thermal management of batteries.</dd></dl></div></li>
+        <li><div><h4>CLARO</h4><p class="sub">Teaching-innovation project · NEOLAiA NEOTeAch</p><span class="tag gold">Coordinator</span></div><div class="body"><dl><dt>Budget</dt><dd class="mono">€2,000 · 2025–2026</dd><dt>Topic</dt><dd>Circular chemistry teaching built around used cooking oil.</dd><dt>Outputs</dt><dd>Open teaching materials on Zenodo and a paper in the EDULEARN26 proceedings (<a href="https://doi.org/10.21125/edulearn.2026.1328" target="_blank" rel="noopener">DOI</a>).</dd></dl></div></li>
+        <li><div><h4>ADVANCE</h4><p class="sub">MSCA Staff Exchanges, Horizon Europe</p><span class="tag">Submitted</span></div><div class="body"><dl><dt>Call</dt><dd class="mono">HORIZON-MSCA-SE-2026 · 9 partners</dd><dt>Status</dt><dd>Under evaluation. Working title: Advancing Circular Integration for a Resilient European Battery Value Chain.</dd><dt>My role</dt><dd>Named researcher for the University of Jaén, battery-materials recycling and characterisation (WP2, WP4).</dd></dl></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="ppast-h">
+    <div class="sec-head"><h2 id="ppast-h">Completed</h2></div>
+    <div class="sec-body">
+      <ul class="ledger">
+        <li><div><h4>3DCULTECH</h4><p class="sub">Juan de la Cierva-Formación</p><span class="tag gold">Principal investigator</span></div><div class="body"><dl><dt>Reference</dt><dd class="mono">FJC2021-047698-I</dd><dt>Budget</dt><dd class="mono">€64.8k · Jan 2023 – Dec 2024</dd><dt>Host</dt><dd>IMDEA Materials Institute (J. Llorca)</dd><dt>Topic</dt><dd>3D in vitro models for cell therapies and disease studies.</dd></dl></div></li>
+        <li><div><h4>CARDIOBOOST-CM</h4><p class="sub">Comunidad de Madrid</p><span class="tag on">Team member</span></div><div class="body"><dl><dt>Reference</dt><dd class="mono">P2022/BMD-7245</dd><dt>Budget</dt><dd class="mono">€828k · 2023–2024</dd><dt>PI</dt><dd>J. Patterson, IMDEA Materials</dd><dt>Topic</dt><dd>Skeletal-muscle satellite cells as a route to cardiomyocytes and cardiac regeneration.</dd></dl></div></li>
+        <li><div><h4>DOC-3D-PRINTING</h4><p class="sub">Horizon 2020, MSCA Innovative Training Network</p><span class="tag on">Early-stage researcher</span></div><div class="body"><dl><dt>Reference</dt><dd class="mono">GA 764935</dd><dt>Budget</dt><dd class="mono">€3.5M · 2018–2023</dd><dt>Coordinator</dt><dd>D. Grossin, Toulouse INP</dd><dt>My role</dt><dd>Full-time doctoral researcher, 1 Oct 2018 – 30 Sep 2021.</dd></dl></div></li>
+        <li><div><h4>AUTORREPARA</h4><p class="sub">Fundación Andaltec I+D+i</p></div><div class="body"><dl><dt>Topic</dt><dd>Self-healing thermoplastics based on encapsulation technology.</dd><dt>Outcome</dt><dd>Patent ES2705742B2, as co-inventor.</dd></dl></div></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= TEACHING & STUDENTS ======================= -->
+<div class="panel" id="teaching" aria-labelledby="t-teaching" hidden>
+  <div class="wrap page-title">
+    <h1>Teaching &amp; students</h1>
+    <p>University teaching, teaching innovation, and the students I have supervised or mentored.</p>
+  </div>
+
+  <section class="wrap sec" aria-labelledby="teach-h">
+    <div class="sec-head"><h2 id="teach-h">Teaching</h2><p>67 hours of certified university teaching.</p></div>
+    <div class="sec-body">
+      <ul class="ledger">
+        <li><div><h4>University of Jaén</h4><p class="sub">2025–2026</p></div><div class="body"><p>Environmental Chemistry (BSc Environmental Sciences), as lecturer in charge. Chemistry (BSc Biology). Synthesis Laboratory (BSc Chemistry). Director of one bachelor's thesis and secretary of ten bachelor's-thesis examination boards.</p></div></li>
+        <li><div><h4>Universidad Europea de Madrid</h4></div><div class="body"><p>Materials Science, BSc in Industrial Systems Engineering.</p></div></li>
+        <li><div><h4>Teaching training</h4></div><div class="body"><p>Master's in Permanent Training in Competencies for University Teaching (UCLM, 2024), plus the PDI Novel and PDI Avanzada courses at the University of Jaén.</p></div></li>
+        <li><div><h4>Teaching innovation</h4></div><div class="body"><p>Coordinator of CLARO (NEOLAiA NEOTeAch). Original course materials for Environmental Chemistry are published open access on Zenodo, and the project paper is in the EDULEARN26 proceedings.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="stud-h">
+    <div class="sec-head"><h2 id="stud-h">Students</h2><p>Where they are now, as last known.</p></div>
+    <div class="sec-body">
+      <p class="subhead">Graduate students</p>
+      <ul class="people">
+        <li class="person"><span class="avatar">ÁC<img src="img/students/camacho.jpg" alt="" onerror="this.remove()"></span><div><h4>Ángel Camacho</h4><p class="sub">MSc thesis · IMDEA Materials · 2021–2022</p><p>Resin synthesis, SLA 3D printing and characterisation for biomaterials. External tutor; defended at UC3M in September 2022.</p><p class="now">Now: R+D+i consultant</p></div></li>
+        <li class="person"><span class="avatar">MB<img src="img/students/batel.jpg" alt="" onerror="this.remove()"></span><div><h4>Marie-Anne Batel</h4><p class="sub">MSc engineering internship · Toulouse · 2019</p><p>Calcium phosphate powders for 3D laser printing: wet grinding, spray drying, laser sintering, dispersant and binder optimisation.</p><p class="now">Now: Application Scientist, Procelys by Lesaffre (USA)</p></div></li>
+      </ul>
+      <p class="subhead">Undergraduate students</p>
+      <ul class="people">
+        <li class="person"><span class="avatar">IA<img src="img/students/arevalo.jpg" alt="" onerror="this.remove()"></span><div><h4>Irene Arévalo Merlo</h4><p class="sub">BSc thesis · University of Jaén · 2025–2026</p><p>Deep eutectic solvent synthesis, leaching and chemical precipitation for battery recycling. Defended in June 2026.</p><p class="now">Now: University of Cádiz</p></div></li>
+        <li class="person"><span class="avatar">AO<img src="img/students/olaizola.jpg" alt="" onerror="this.remove()"></span><div><h4>Anaïs L. Olaizola-Heil</h4><p class="sub">Internship · IMDEA Materials · Sep–Dec 2024</p><p>Biomaterials characterisation, geometric modelling of scaffolds and imaging-based cell–material analysis.</p><p class="now">Now: University of Düsseldorf</p></div></li>
+        <li class="person"><span class="avatar">SS<img src="img/students/swaminathan.jpg" alt="" onerror="this.remove()"></span><div><h4>Srinidhi Swaminathan</h4><p class="sub">Internship · IMDEA Materials · May–Aug 2024</p><p>3D mould design for polymers that support heart-cell regrowth.</p><p class="now">Now: Mechanical Engineering, Michigan State University</p></div></li>
+        <li class="person"><span class="avatar">EG<img src="img/students/gonzalez.jpg" alt="" onerror="this.remove()"></span><div><h4>Esteban González</h4><p class="sub">Internship · IMDEA Materials · Jun–Aug 2024</p><p>Silicon nanowires as electroconductive biomaterials for cardiac tissue engineering.</p><p class="now">Now: Chemical and Biological Engineering, Princeton University</p></div></li>
+        <li class="person"><span class="avatar">MO<img src="img/students/ortega.jpg" alt="" onerror="this.remove()"></span><div><h4>Maaso Ortega</h4><p class="sub">Internship · IMDEA Materials · Jun–Aug 2024</p><p>Thermo-responsive PNIPAAm coatings and electrospun membranes for 3D cardiomyocyte tissue.</p><p class="now">Now: Computer Science, Princeton University</p></div></li>
+        <li class="person"><span class="avatar">CW<img src="img/students/wasick.jpg" alt="" onerror="this.remove()"></span><div><h4>Connor Wasick</h4><p class="sub">Internship · IMDEA Materials · Jun–Aug 2023 · 3DCULTECH</p><p>3D-printing polymer resins for biological applications.</p><p class="now">Now: MSc Chemical Engineering, Michigan State University</p></div></li>
+        <li class="person"><span class="avatar">YO<img src="img/students/olivas.jpg" alt="" onerror="this.remove()"></span><div><h4>Yvette Olivas Biddle</h4><p class="sub">Internship · IMDEA Materials · Jun–Aug 2023 · CARDIOBOOST</p><p>Polymer resin synthesis, mechanical testing and cell-culture experiments.</p><p class="now">Now: Chemical Engineering, Princeton University</p></div></li>
+        <li class="person"><span class="avatar">EB<img src="img/students/bellido.jpg" alt="" onerror="this.remove()"></span><div><h4>Esther Bellido González</h4><p class="sub">Internship · IMDEA Materials · Feb–May 2023 · CARDIOBOOST</p><p>3D-printed implants for heart failure.</p><p class="now">Now: MSc Biomedical Engineering, Universidad Politécnica de Madrid</p></div></li>
+      </ul>
+      <p class="note" style="margin-top:22px">Also mentored in Toulouse in 2020: Justine Dalmon (MSc) and Marie Myriamein Clain (BSc).</p>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Pedro J. Navarrete-Segado · University of Jaén</span>
+    <span>Last updated November 2026</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var ids = ["home", "cv", "publications", "projects", "teaching"];
+  function show(id, scroll) {
+    if (ids.indexOf(id) < 0) id = "home";
+    ids.forEach(function (k) {
+      document.getElementById(k).hidden = k !== id;
+      var t = document.getElementById("t-" + k);
+      if (k === id) t.setAttribute("aria-selected", "true"); else t.removeAttribute("aria-selected");
+    });
+    if (scroll) window.scrollTo(0, 0);
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a[href^='#']") : null;
+    if (!a) return;
+    var id = a.getAttribute("href").slice(1);
+    if (ids.indexOf(id) < 0) return;
+    e.preventDefault();
+    show(id, true);
+    try { history.replaceState(null, "", "#" + id); } catch (err) {}
+  });
+  window.addEventListener("hashchange", function () { show((location.hash || "#home").slice(1), true); });
+  show((location.hash || "#home").slice(1), false);
+
+  var btns = document.querySelectorAll(".filters button");
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = b.getAttribute("data-f");
+      btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      document.querySelectorAll(".pubs > li").forEach(function (li) { li.hidden = f !== "all" && li.getAttribute("data-t") !== f; });
+    });
+  });
+
+  // Live indicators: metrics.json is refreshed weekly from the Scholar profile by a GitHub Action; static values above are the fallback.
+  try {
+    fetch("metrics.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
+      if (!m) return;
+      document.querySelectorAll("[data-m]").forEach(function (el) { var v = m[el.getAttribute("data-m")]; if (v != null) el.textContent = v; });
+    }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
+
+</body>
+</html>
