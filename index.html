@@ -322,7 +322,23 @@ body{margin:0}
 .conf-logo{display:block;height:56px;width:auto;max-width:170px;margin-top:12px;object-fit:contain;object-position:left}
 .topbar a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.6)}
 .topbar a:hover{border-bottom-color:#fff}
+
+/* career map */
+.mapf{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.mapf button{font:700 .78rem var(--display,inherit);letter-spacing:.05em;text-transform:uppercase;padding:8px 13px;border:1px solid var(--line-strong);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.mapf button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.mapf .dot{width:10px;height:10px;border-radius:50%;display:inline-block;border:2px solid #fff}
+#careermap{height:560px;width:100%;border:1px solid var(--line-strong);background:#eef0f1;z-index:0}
+.mapnote{font:.82rem/1.5 var(--display,inherit);color:var(--muted);margin:10px 0 0}
+.lf-num{background:#006D38;color:#fff;border:2px solid #fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font:700 13px/1 "Source Sans 3",sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.leaflet-popup-content{font:14px/1.45 "Source Sans 3",sans-serif;margin:12px 14px;color:#1a1a1a}
+.leaflet-popup-content h4{margin:0 0 4px;font-size:15px}
+.leaflet-popup-content ul{margin:6px 0 0;padding-left:16px}
+.leaflet-popup-content .pd{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+#careermap .leaflet-tile-pane{filter:grayscale(1) contrast(.92) brightness(1.08)}
+@media(max-width:700px){#careermap{height:420px}}
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 </head>
 <body>
 
@@ -539,6 +555,23 @@ body{margin:0}
       </ul>
     </div>
   </section>
+
+  <section class="wrap sec" aria-labelledby="map-h">
+    <div class="sec-head"><h2 id="map-h">Where I have worked and collaborated</h2><p>Places I have lived and worked, and the partners I have collaborated with through projects and publications.</p></div>
+    <div class="sec-body">
+      <div class="mapf" id="mapf" role="group" aria-label="Filter map by project">
+        <button type="button" data-k="all" aria-pressed="true">All</button>
+        <button type="button" data-k="base" aria-pressed="false"><i class="dot" style="background:#006D38"></i>Lived and worked</button>
+        <button type="button" data-k="doc" aria-pressed="false"><i class="dot" style="background:#2F6DB5"></i>DOC-3D-PRINTING</button>
+        <button type="button" data-k="bbr" aria-pressed="false"><i class="dot" style="background:#E07B00"></i>BeyondBattRec</button>
+        <button type="button" data-k="t3d" aria-pressed="false"><i class="dot" style="background:#7B4BC4"></i>Thermo3D</button>
+        <button type="button" data-k="cb" aria-pressed="false"><i class="dot" style="background:#C8352F"></i>CARDIOBOOST-CM</button>
+        <button type="button" data-k="pub" aria-pressed="false"><i class="dot" style="background:#555"></i>Publications</button>
+      </div>
+      <div id="careermap" role="region" aria-label="Interactive map of workplaces and collaborating partners"></div>
+      <p class="mapnote">Numbered green markers follow my career in chronological order (3 is Hitachi, in Japan: <a href="#cv" id="mapjp">show Japan</a> · <a href="#cv" id="mapeu">back to Europe</a>). Click any marker for details. Dark markers are partners shared by several projects.</p>
+    </div>
+  </section>
 </div>
 
 <!-- ======================= PUBLICATIONS ======================= -->
@@ -684,6 +717,87 @@ body{margin:0}
 <script>
 (function () {
   var ids = ["home", "cv", "publications", "projects", "teaching"];
+  window.initCvMap = function () {
+    if (window.__cvmap) { setTimeout(function () { window.__cvmap.invalidateSize(); }, 50); return; }
+    function go() {
+      if (!window.L) return false;
+      var C = { base: "#006D38", doc: "#2F6DB5", bbr: "#E07B00", t3d: "#7B4BC4", cb: "#C8352F", pub: "#555555" };
+      var N = { doc: "DOC-3D-PRINTING", bbr: "BeyondBattRec", t3d: "Thermo3D", cb: "CARDIOBOOST-CM", pub: "Publications" };
+      var P = [
+        ["Martos, Spain", 37.7186, -3.9697, [["Fundación Andaltec", "base", "2016 · placement and contract (AUTORREPARA)"], ["Fundación Andaltec", "bbr"], ["Fundación Andaltec", "t3d"], ["Clúster del Plástico de Andalucía", "t3d"]], 1],
+        ["Zaragoza, Spain", 41.6488, -0.8891, [["INMA, University of Zaragoza", "base", "2016–2017 · NANOMAT master"]], 2],
+        ["Hatoyama, Saitama, Japan", 35.9941, 139.3366, [["Hitachi, Ltd. Central Research Laboratory", "base", "2017–2018 · Vulcanus in Japan"]], 3],
+        ["Toulouse, France", 43.6047, 1.4442, [["Toulouse INP (CIRIMAT / LGC)", "base", "2018–2021 · PhD, DOC-3D-PRINTING"], ["Toulouse INP (coordinator)", "doc"], ["Toulouse INP / CNRS", "pub"]], 4],
+        ["Getafe, Madrid, Spain", 40.3083, -3.7327, [["IMDEA Materials Institute", "base", "2021–2024 · postdoc and Juan de la Cierva"], ["IMDEA Materials Institute", "cb"], ["IMDEA Materials Institute", "pub"]], 5],
+        ["Jaén, Spain", 37.7885, -3.7745, [["University of Jaén", "base", "2025–now · postdoctoral researcher"], ["University of Jaén", "bbr"], ["University of Jaén", "t3d"]], 6],
+        ["Madrid, Spain", 40.4168, -3.7038, [["CNIC", "cb"], ["IIBM Alberto Sols", "cb"], ["CBM Severo Ochoa", "cb"], ["Universidad Complutense de Madrid", "cb"], ["Universidad Politécnica de Madrid", "pub"], ["Universidad Europea de Madrid", "pub"]]],
+        ["Alcalá la Real, Spain", 37.4604, -3.9234, [["Smart Materials 3D", "t3d"]]],
+        ["Birmingham, UK", 52.4862, -1.8904, [["University of Birmingham", "doc"]]],
+        ["Coventry, UK", 52.4068, -1.5197, [["Coventry University", "bbr"], ["Coventry University", "pub"]]],
+        ["Ankara, Türkiye", 39.9334, 32.8597, [["Gazi University", "doc"], ["Gazi University", "pub"]]],
+        ["Bursa, Türkiye", 40.1885, 29.061, [["Ermaksan", "doc"]]],
+        ["Măgurele, Romania", 44.3459, 26.0302, [["INFLPR", "doc"]]],
+        ["Valenciennes / Maubeuge, France", 50.325, 3.75, [["Université Polytechnique Hauts-de-France", "doc", "Doctoral stay, Nov–Dec 2020"]]],
+        ["Verniolle, France", 43.093, 1.613, [["Marion Technologies", "doc"], ["Marion Technologies", "pub"]]],
+        ["Mons, Belgium", 50.4542, 3.9523, [["CRIBC (BCRC)", "doc"]]],
+        ["Liège, Belgium", 50.6326, 5.5797, [["CERHUM", "doc"]]],
+        ["Pergine Valsugana, Italy", 46.0617, 11.2347, [["Lincotek Trento", "doc"]]],
+        ["Vienna, Austria", 48.2082, 16.3738, [["Lithoz", "doc"]]],
+        ["Aalborg, Denmark", 57.0488, 9.9217, [["Aalborg University (coordinator)", "bbr"], ["Aalborg University", "pub"]]],
+        ["Ellwangen, Germany", 48.9617, 10.1317, [["VARTA Microbattery", "bbr"], ["EURA", "bbr"]]],
+        ["Krefeld, Germany", 51.3388, 6.5853, [["ACCUREC-Recycling", "bbr"]]],
+        ["Munich, Germany", 48.1351, 11.582, [["Siemens", "bbr"]]],
+        ["Freiberg, Germany", 50.9159, 13.3424, [["UVR-FIA", "bbr"]]],
+        ["Graz, Austria", 47.0707, 15.4395, [["ACIB", "bbr"]]],
+        ["Domène, France", 45.2047, 5.8467, [["TES Sustainable Battery Solutions", "bbr"]]],
+        ["Oslo, Norway", 59.9139, 10.7522, [["Shift Materials", "bbr"]]],
+        ["Lisbon, Portugal", 38.7223, -9.1393, [["Universidade Nova de Lisboa", "bbr"]]],
+        ["Uppsala, Sweden", 59.8586, 17.6389, [["Uppsala University", "pub"]]]
+      ];
+      var map = L.map("careermap", { scrollWheelZoom: false }).setView([47, 9], 4);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 12, attribution: "&copy; OpenStreetMap contributors" }).addTo(map);
+      var layer = L.layerGroup().addTo(map), line = null;
+      function esc(t) { return String(t).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+      function draw(k) {
+        layer.clearLayers(); if (line) { map.removeLayer(line); line = null; }
+        var route = [];
+        P.forEach(function (p) {
+          var es = p[3].filter(function (e) { return k === "all" || e[1] === k; });
+          if (!es.length) return;
+          var isBase = p[3].some(function (e) { return e[1] === "base"; }) && (k === "all" || k === "base");
+          var html = "<h4>" + esc(p[0]) + "</h4><ul>";
+          es.forEach(function (e) {
+            html += "<li><span class='pd' style='background:" + C[e[1]] + "'></span>" + esc(e[0]) + (e[1] === "base" ? "" : " <small>(" + N[e[1]] + ")</small>") + (e[2] ? "<br><small>" + esc(e[2]) + "</small>" : "") + "</li>";
+          });
+          html += "</ul>";
+          var m;
+          if (isBase) {
+            m = L.marker([p[1], p[2]], { icon: L.divIcon({ className: "", html: "<div class='lf-num'>" + p[4] + "</div>", iconSize: [26, 26] }), zIndexOffset: 1000, title: p[0] });
+            route.push([p[4], [p[1], p[2]]]);
+          } else {
+            var keys = {}; es.forEach(function (e) { keys[e[1]] = 1; });
+            var kk = Object.keys(keys);
+            m = L.circleMarker([p[1], p[2]], { radius: 8, color: "#fff", weight: 2, fillColor: kk.length > 1 ? "#333" : C[kk[0]], fillOpacity: .95 });
+          }
+          m.bindPopup(html).addTo(layer);
+        });
+        if (route.length > 1) {
+          route.sort(function (a, b) { return a[0] - b[0]; });
+          var eu = route.filter(function (r) { return r[0] !== 3; }).map(function (r) { return r[1]; });
+          line = L.polyline(eu, { color: "#006D38", weight: 2, dashArray: "6 6", opacity: .8 }).addTo(map);
+        }
+        if (k === "base") map.setView([43, -1], 5); else map.setView([48, 9], 4);
+      }
+      document.getElementById("mapjp").addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); map.setView([36, 139.3], 6); });
+      document.getElementById("mapeu").addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); map.setView([46, 4], 4); });
+      var bs = document.querySelectorAll("#mapf button");
+      bs.forEach(function (b) { b.addEventListener("click", function () { bs.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); draw(b.getAttribute("data-k")); }); });
+      map.on("focus", function () { map.scrollWheelZoom.enable(); }); map.on("blur", function () { map.scrollWheelZoom.disable(); });
+      draw("all"); window.__cvmap = map; setTimeout(function () { map.invalidateSize(); }, 80);
+      return true;
+    }
+    if (!go()) { var n = 0, t = setInterval(function () { if (go() || ++n > 40) clearInterval(t); }, 200); }
+  };
   function show(id, scroll) {
     if (ids.indexOf(id) < 0) id = "home";
     ids.forEach(function (k) {
@@ -691,6 +805,7 @@ body{margin:0}
       var t = document.getElementById("t-" + k);
       if (k === id) t.setAttribute("aria-selected", "true"); else t.removeAttribute("aria-selected");
     });
+    if (id === "cv" && window.initCvMap) window.initCvMap();
     if (scroll) window.scrollTo(0, 0);
   }
   document.addEventListener("click", function (e) {
@@ -724,5 +839,6 @@ body{margin:0}
 })();
 </script>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 </body>
 </html>
