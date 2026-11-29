@@ -569,7 +569,7 @@ body{margin:0}
         <button type="button" data-k="pub" aria-pressed="false"><i class="dot" style="background:#555"></i>Publications</button>
       </div>
       <div id="careermap" role="region" aria-label="Interactive map of workplaces and collaborating partners"></div>
-      <p class="mapnote">Numbered green markers follow my career in chronological order (3 is Hitachi, in Japan: <a href="#cv" id="mapjp">show Japan</a> · <a href="#cv" id="mapeu">back to Europe</a>). Click any marker for details. Dark markers are partners shared by several projects.</p>
+      <p class="mapnote">Numbered green markers follow my career in chronological order (3 is Hitachi, in Japan: <a href="#cv" id="mapjp">show Japan</a> · <a href="#cv" id="mapus">show the USA</a> · <a href="#cv" id="mapeu">back to Europe</a>). Click any marker for details. Dark markers are partners shared by several projects.</p>
     </div>
   </section>
 </div>
@@ -730,7 +730,7 @@ body{margin:0}
         ["Toulouse, France", 43.6047, 1.4442, [["Toulouse INP (CIRIMAT / LGC)", "base", "2018–2021 · PhD, DOC-3D-PRINTING"], ["Toulouse INP (coordinator)", "doc"], ["Toulouse INP / CNRS", "pub"]], 4],
         ["Getafe, Madrid, Spain", 40.3083, -3.7327, [["IMDEA Materials Institute", "base", "2021–2024 · postdoc and Juan de la Cierva"], ["IMDEA Materials Institute", "cb"], ["IMDEA Materials Institute", "pub"]], 5],
         ["Jaén, Spain", 37.7885, -3.7745, [["University of Jaén", "base", "2025–now · postdoctoral researcher"], ["University of Jaén", "bbr"], ["University of Jaén", "t3d"]], 6],
-        ["Madrid, Spain", 40.4168, -3.7038, [["CNIC", "cb"], ["IIBM Alberto Sols", "cb"], ["CBM Severo Ochoa", "cb"], ["Universidad Complutense de Madrid", "cb"], ["Universidad Politécnica de Madrid", "pub"], ["Universidad Europea de Madrid", "pub"]]],
+        ["Madrid, Spain", 40.4168, -3.7038, [["CNIC", "cb"], ["IIBM Alberto Sols", "cb"], ["CBM Severo Ochoa", "cb"], ["Universidad Complutense de Madrid", "cb"], ["Universidad Politécnica de Madrid", "pub", "Co-author J. Llorca, Biofabrication paper"], ["Universidad Europea de Madrid", "pub"]]],
         ["Alcalá la Real, Spain", 37.4604, -3.9234, [["Smart Materials 3D", "t3d"]]],
         ["Birmingham, UK", 52.4862, -1.8904, [["University of Birmingham", "doc"]]],
         ["Coventry, UK", 52.4068, -1.5197, [["Coventry University", "bbr"], ["Coventry University", "pub"]]],
@@ -752,7 +752,10 @@ body{margin:0}
         ["Domène, France", 45.2047, 5.8467, [["TES Sustainable Battery Solutions", "bbr"]]],
         ["Oslo, Norway", 59.9139, 10.7522, [["Shift Materials", "bbr"]]],
         ["Lisbon, Portugal", 38.7223, -9.1393, [["Universidade Nova de Lisboa", "bbr"]]],
-        ["Uppsala, Sweden", 59.8586, 17.6389, [["Uppsala University", "pub"]]]
+        ["Uppsala, Sweden", 59.8586, 17.6389, [["Uppsala University", "pub"]]],
+        ["East Lansing, Michigan, USA", 42.737, -84.4839, [["Michigan State University", "pub", "Co-author, Biofabrication paper"]]],
+        ["Princeton, New Jersey, USA", 40.3431, -74.6551, [["Princeton University", "pub", "Co-authors, Biofabrication paper"]]],
+        ["South San Francisco, California, USA", 37.6547, -122.4077, [["Genentech", "pub", "Co-author (current affiliation), Biofabrication paper"]]]
       ];
       var map = L.map("careermap", { scrollWheelZoom: false }).setView([47, 9], 4);
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 12, attribution: "&copy; OpenStreetMap contributors" }).addTo(map);
@@ -789,6 +792,7 @@ body{margin:0}
         if (k === "base") map.setView([43, -1], 5); else map.setView([48, 9], 4);
       }
       document.getElementById("mapjp").addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); map.setView([36, 139.3], 6); });
+      document.getElementById("mapus").addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); map.setView([40, -95], 4); });
       document.getElementById("mapeu").addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); map.setView([46, 4], 4); });
       var bs = document.querySelectorAll("#mapf button");
       bs.forEach(function (b) { b.addEventListener("click", function () { bs.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); draw(b.getAttribute("data-k")); }); });
