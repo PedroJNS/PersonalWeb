@@ -790,7 +790,7 @@ body{margin:0}
             route.push([p[4], [p[1], p[2]]]);
           } else {
             var keys = {}; es.forEach(function (e) { keys[e[1]] = 1; });
-            var kk = Object.keys(keys);
+            var kk = Object.keys(keys); if (kk.length > 1) { var pr = kk.filter(function (x) { return x !== "pub"; }); if (pr.length) kk = pr; }
             m = L.circleMarker([p[1], p[2]], { radius: 8, color: "#fff", weight: 2, fillColor: kk.length > 1 ? "#333" : C[kk[0]], fillOpacity: .95 });
           }
           m.bindPopup(html).addTo(layer);
